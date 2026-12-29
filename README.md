@@ -1,7 +1,7 @@
 # Bases de datos no relacionales: segunda parte
 
 - [`HERRAMIENTAS`](HERRAMIENTAS): asistentes de terminal para resolver los ejercicios.
-- [`PRACTICAS`](PRACTICAS): prácticas 3 (SPARQL), 4 (ODM y SPARQL) y 5 (concurrencia).
+- [`PRACTICAS`](PRACTICAS): prácticas 3 (SPARQL), 4 (ODM y SPARQL) y 5 (concurrencia), y ejercicio 8 (las dos cosas).
 - [`EXAMENES`](EXAMENES): enunciados y código base de enero 2025, enero 2026 y julio 2026, y teoría.
 
 ## Herramientas

@@ -41,29 +41,31 @@ def read_movie(slug):
             #Consulta SPARQL
             sparql_query = '''
             PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+            PREFIX wikibase: <http://wikiba.se/ontology#>
             PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
             SELECT ?label ?value
             WHERE {{
-            <{uri}> ?prop ?val .
+                #Pedimos 5 propiedades específicas
+                VALUES ?prop {{
+                    wdt:P57         #Director
+                    wdt:P495        #País de origen
+                    wdt:P364        #Idioma original
+                    wdt:P2142       #Recaudación (Box Office)
+                    wdt:P2130       #Coste  (Presupuesto)
+                }}
+                <{uri}> ?prop ?val .
 
-            #Pedimos 5 propiedades específicas
-            VALUES ?prop {{
-                wdt:P57         #Director
-                wdt:P495        #País de origen
-                wdt:P364        #Idioma original
-                wdt:P2142       #Recaudación (Box Office)
-                wdt:P2130       #Coste  (Presupuesto)
+                #wdt:P57 no tiene label: lo tiene la propiedad, y se llega a ella con directClaim
+                ?p wikibase:directClaim ?prop ;
+                   rdfs:label ?label .
+                FILTER(LANG(?label) = "es")
+
+                #Nombre del valor en español o, si no lo hay, en "mul" (común a todos los idiomas).
+                #Los números no tienen label, por eso es OPTIONAL y se devuelve el propio valor
+                OPTIONAL {{ ?val rdfs:label ?es . FILTER(LANG(?es) = "es") }}
+                OPTIONAL {{ ?val rdfs:label ?mul . FILTER(LANG(?mul) = "mul") }}
+                BIND(COALESCE(?es, ?mul, STR(?val)) AS ?value)
             }}
-            #Obtenemos los nombre legibles (labels) de la propiedad y del valor
-            ?prop rdfs:label ?label .
-            ?val rdfs:label ?value .
-
-            #Filtros para intentar traer los datos en Español
-            FILTER(lang(?label) = 'es')
-            #El valor puede ser tanto texto o número
-            FILTER(lang(?value)= "es" || isNumeric(?val))
-        }}
-
             LIMIT 10
             '''.format(uri=movie.uri)    
 
