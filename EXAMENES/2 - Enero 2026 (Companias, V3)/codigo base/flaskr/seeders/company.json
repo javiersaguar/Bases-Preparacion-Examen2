@@ -1,0 +1,495 @@
+[
+  {
+    "name": "Castle Rock Entertainment",
+    "alias": "castle",
+    "thumbnail": "https://tinyurl.com/mr2pfp9f",
+    "branding": {
+      "colors": [
+        "black",
+        "white",
+        "gold"
+      ],
+      "slogans": [
+        "Quality Stories",
+        "Global Entertainment"
+      ]
+    },
+    "locations": [
+      {
+        "country": "United States",
+        "cities": [
+          "Chicago",
+          "Los Angeles",
+          "New York"
+        ],
+        "headquarters": {
+          "address": "4000 Warner Blvd, Burbank, CA 91522",
+          "departments": [
+            [
+              "Headquarters",
+              25
+            ],
+            [
+              "East Office",
+              25
+            ],
+            [
+              "Midwest Office",
+              25
+            ]
+          ]
+        }
+      }
+    ],
+  
+    "business_units": [
+      {
+        "name": "Film Production",
+        "services": [
+          "Production",
+          "Distribution",
+          "Licensing"
+        ],
+        "annual_budget": 14000000,
+        "partners": [
+          [
+            "Castle Rock Entertainment",
+            "Production Partner"
+          ]
+        ]
+      },
+      {
+        "name": "Television",
+        "services": [
+          "TV Production",
+          "Streaming"
+        ],
+        "annual_budget": 7000000,
+        "partners": [
+          [
+            "Global Networks",
+            "Broadcast Partner"
+          ]
+        ]
+      }
+    ],
+    "awards": {
+      "total": 14,
+      "categories": [
+        "Industry Award",
+        "Audience Award"
+      ]
+    }
+  },
+  {
+    "name": "Paramount Pictures",
+    "alias": "paramount",
+    "thumbnail": "https://tinyurl.com/rprkk5f7",
+    "branding": {
+      "colors": [
+        "black",
+        "white",
+        "gold"
+      ],
+      "slogans": [
+        "Quality Stories",
+        "Global Entertainment"
+      ]
+    },
+    "locations": [
+      {
+        "country": "United States",
+        "cities": [
+          "San Francisco",
+          "Los Angeles",
+          "Atlanta"
+        ],
+        "headquarters": {
+          "address": "5555 Melrose Ave, Los Angeles, CA 90038",
+          "departments": [
+            [
+              "Main Headquarters",
+              25
+            ],
+            [
+              "Southeast Office",
+              25
+            ],
+            [
+              "West Coast Office",
+              25
+            ]
+          ]
+        }
+      }
+    ],
+    
+    "business_units": [
+      {
+        "name": "Film Production",
+        "services": [
+          "Production",
+          "Distribution",
+          "Licensing"
+        ],
+        "annual_budget": 52000000,
+        "partners": [
+          [
+            "Paramount Pictures",
+            "Production Partner"
+          ]
+        ]
+      },
+      {
+        "name": "Television",
+        "services": [
+          "TV Production",
+          "Streaming"
+        ],
+        "annual_budget": 26000000,
+        "partners": [
+          [
+            "Global Networks",
+            "Broadcast Partner"
+          ]
+        ]
+      }
+    ],
+    "awards": {
+      "total": 52,
+      "categories": [
+        "Industry Award",
+        "Audience Award"
+      ]
+    }
+  },
+  {
+    "name": "Warner Bros. Pictures",
+    "alias": "warner",
+    "thumbnail": "https://tinyurl.com/4fvkbdwh",
+    "branding": {
+      "colors": [
+        "black",
+        "white",
+        "gold"
+      ],
+      "slogans": [
+        "Quality Stories",
+        "Global Entertainment"
+      ]
+    },
+    "locations": [
+      {
+        "country": "United States",
+        "cities": [
+          "New York",
+          "Austin",
+          "Burbank"
+        ],
+        "headquarters": {
+          "address": "4000 Warner Blvd, Burbank, CA 91522",
+          "departments": [
+            [
+              "Headquarters",
+              25
+            ],
+            [
+              "East Office",
+              25
+            ],
+            [
+              "Southwest Office",
+              25
+            ]
+          ]
+        }
+      }
+    ],
+    
+    "business_units": [
+      {
+        "name": "Film Production",
+        "services": [
+          "Production",
+          "Distribution",
+          "Licensing"
+        ],
+        "annual_budget": 100000000,
+        "partners": [
+          [
+            "Warner Bros. Pictures",
+            "Production Partner"
+          ]
+        ]
+      },
+      {
+        "name": "Television",
+        "services": [
+          "TV Production",
+          "Streaming"
+        ],
+        "annual_budget": 50000000,
+        "partners": [
+          [
+            "Global Networks",
+            "Broadcast Partner"
+          ]
+        ]
+      }
+    ],
+    "awards": {
+      "total": 100,
+      "categories": [
+        "Industry Award",
+        "Audience Award"
+      ]
+      
+    }
+  },
+  {
+    "name": "Legendary Pictures",
+    "alias": "legendary",
+    "thumbnail": "https://tinyurl.com/4efwjumx",
+    "branding": {
+      "colors": [
+        "black",
+        "white",
+        "gold"
+      ],
+      "slogans": [
+        "Quality Stories",
+        "Global Entertainment"
+      ]
+    },
+    "locations": [
+      {
+        "country": "United States",
+        "cities": [
+          "San Diego",
+          "Seattle",
+          "Burbank"
+        ],
+        "headquarters": {
+          "address": "2900 W Alameda Ave, Burbank, CA 91505",
+          "departments": [
+            [
+              "Headquarters",
+              25
+            ],
+            [
+              "Production Office",
+              25
+            ],
+            [
+              "Northwest Office",
+              25
+            ]
+          ]
+        }
+      }
+    ],
+    
+    "business_units": [
+      {
+        "name": "Film Production",
+        "services": [
+          "Production",
+          "Distribution",
+          "Licensing"
+        ],
+        "annual_budget": 25000000,
+        "partners": [
+          [
+            "Legendary Pictures",
+            "Production Partner"
+          ]
+        ]
+      },
+      {
+        "name": "Television",
+        "services": [
+          "TV Production",
+          "Streaming"
+        ],
+        "annual_budget": 12500000,
+        "partners": [
+          [
+            "Global Networks",
+            "Broadcast Partner"
+          ]
+        ]
+      }
+    ],
+    "awards": {
+      "total": 25,
+      "categories": [
+        "Industry Award",
+        "Audience Award"
+      ]
+    }
+  },
+  {
+    "name": "Syncopy",
+    "alias": "syncopy",
+    "thumbnail": "https://tinyurl.com/4fmyrypa",
+    "branding": {
+      "colors": [
+        "black",
+        "white",
+        "gold"
+      ],
+      "slogans": [
+        "Quality Stories",
+        "Global Entertainment"
+      ]
+    },
+    "locations": [
+      {
+        "country": "England",
+        "cities": [
+          "London",
+          "Manchester",
+          "Bristol"
+        ],
+        "headquarters": {
+          "address": "30 Golden Square, London W1F 9LD, UK",
+          "departments": [
+            [
+              "Headquarters",
+              25
+            ],
+            [
+              "Northern Office",
+              25
+            ],
+            [
+              "Southern Office",
+              25
+            ]
+          ]
+        }
+      }
+    ],
+    
+    "business_units": [
+      {
+        "name": "Film Production",
+        "services": [
+          "Production",
+          "Distribution",
+          "Licensing"
+        ],
+        "annual_budget": 12000000,
+        "partners": [
+          [
+            "Syncopy",
+            "Production Partner"
+          ]
+        ]
+      },
+      {
+        "name": "Television",
+        "services": [
+          "TV Production",
+          "Streaming"
+        ],
+        "annual_budget": 6000000,
+        "partners": [
+          [
+            "Global Networks",
+            "Broadcast Partner"
+          ]
+        ]
+      }
+    ],
+    "awards": {
+      "total": 12,
+      "categories": [
+        "Industry Award",
+        "Audience Award"
+      ]
+    }
+  },
+  {
+    "name": "Fox 2000 Pictures",
+    "alias": "fox",
+    "thumbnail": "https://tinyurl.com/y3yz3ch6",
+    "branding": {
+      "colors": [
+        "black",
+        "white",
+        "gold"
+      ],
+      "slogans": [
+        "Quality Stories",
+        "Global Entertainment"
+      ]
+    },
+    "locations": [
+      {
+        "country": "United States",
+        "cities": [
+          "Miami",
+          "Denver",
+          "Los Angeles"
+        ],
+        "headquarters": {
+          "address": "10201 W Pico Blvd, Los Angeles, CA 90064",
+          "departments": [
+            [
+              "Headquarters",
+              25
+            ],
+            [
+              "Southeast Office",
+              25
+            ],
+            [
+              "Mountain Office",
+              25
+            ]
+          ]
+        }
+      }
+    ],
+    
+    "business_units": [
+      {
+        "name": "Film Production",
+        "services": [
+          "Production",
+          "Distribution",
+          "Licensing"
+        ],
+        "annual_budget": 15000000,
+        "partners": [
+          [
+            "Fox 2000 Pictures",
+            "Production Partner"
+          ]
+        ]
+      },
+      {
+        "name": "Television",
+        "services": [
+          "TV Production",
+          "Streaming"
+        ],
+        "annual_budget": 7500000,
+        "partners": [
+          [
+            "Global Networks",
+            "Broadcast Partner"
+          ]
+        ]
+      }
+    ],
+    "awards": {
+      "total": 15,
+      "categories": [
+        "Industry Award",
+        "Audience Award"
+      ]
+    }
+  }
+]

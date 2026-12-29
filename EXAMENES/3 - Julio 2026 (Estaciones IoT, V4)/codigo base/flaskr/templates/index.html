@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel Principal - Smart Cities IoT{% endblock %}
+
+{% block content %}
+<!-- Panel de Búsqueda y Filtros de Examen -->
+<section class="filter-panel">
+    <form id="filter-form" class="filter-form">
+        <div class="form-group">
+            <label for="sensor-filter">Tipo de Sensor</label>
+            <input type="text" id="sensor-filter" placeholder="Ej: CO2, humidity, PM2.5..." name="sensor">
+        </div>
+        
+        <div class="form-group">
+            <label for="min-cost-filter">Coste Mínimo Mantenimiento ($)</label>
+            <input type="number" id="min-cost-filter" step="0.01" min="0" placeholder="Ej: 100.00" name="min_cost">
+        </div>
+        
+        <div class="btn-group">
+            <button type="submit" class="btn">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd" />
+                </svg>
+                Filtrar
+            </button>
+            <button type="reset" class="btn btn-secondary">Limpiar</button>
+        </div>
+    </form>
+</section>
+
+<!-- Rejilla de Estaciones de Calidad Ambiental -->
+<section style="margin-top: 1rem;">
+    <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; color: var(--color-primary);">
+        <span>📡</span> Estaciones IoT Activas
+    </h2>
+    
+    <div id="device-grid" class="device-grid">
+        <!-- Los datos se inyectarán aquí dinámicamente mediante AJAX en main.js -->
+    </div>
+</section>
+{% endblock %}

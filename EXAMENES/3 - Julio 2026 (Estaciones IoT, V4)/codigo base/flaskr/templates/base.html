@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Cities IoT Monitor{% endblock %}</title>
+    <!-- CSS Estructurado Local (Blanco, Gris y Azul) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div>
+                <h1><a href="/">SmartCities IoT Dashboard</a></h1>
+                <div class="logo-subtitle">Entorno de Examen - Bases de Datos No Relacionales</div>
+            </div>
+            <div>
+                <span style="font-size: 0.85rem; color: var(--color-primary); font-weight: 700; font-family: monospace; background: var(--color-primary-light); padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid rgba(37,99,235,0.1)">
+                    Entorno 100% Aislado / Sin Red
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 2-Column SaaS Layout -->
+        <div class="dashboard-layout">
+            <!-- Columna Izquierda: Área Principal de Trabajo y Diagnóstico -->
+            <div class="dashboard-main">
+                <!-- Zona Dinámica para los Mensajes Diagnósticos -->
+                <div id="diagnostic-area"></div>
+                
+                {% block content %}{% endblock %}
+            </div>
+
+            <!-- Columna Derecha: Autoevaluación en Tiempo Real -->
+            <aside class="dashboard-sidebar">
+                <div class="status-tracker-card">
+                    <h3>🔍 Autoevaluación</h3>
+                    <ul class="step-list">
+                        <li id="status-conn" class="step-item loading">
+                            <span class="step-icon">•</span>
+                            <span class="step-text">Conexión a MongoDB</span>
+                        </li>
+                        <li id="status-models" class="step-item loading">
+                            <span class="step-icon">•</span>
+                            <span class="step-text">Esquema de Modelos</span>
+                        </li>
+                        <li id="status-controllers" class="step-item loading">
+                            <span class="step-icon">•</span>
+                            <span class="step-text">Controladores API</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- JavaScript Local de Diagnóstico e Interfaz -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

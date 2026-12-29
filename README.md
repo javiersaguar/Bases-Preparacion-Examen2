@@ -1,4 +1,10 @@
-# Bases de datos no relacionales: herramientas para la segunda parte
+# Bases de datos no relacionales: segunda parte
+
+- [`HERRAMIENTAS`](HERRAMIENTAS): asistentes de terminal para resolver los ejercicios.
+- [`PRACTICAS`](PRACTICAS): prácticas 3 (SPARQL), 4 (ODM y SPARQL) y 5 (concurrencia).
+- [`EXAMENES`](EXAMENES): enunciados y código base de enero 2025, enero 2026 y julio 2026, y teoría.
+
+## Herramientas
 
 Asistentes de terminal para los ejercicios de **SPARQL / datos enlazados** y **concurrencia**.
 Siguen el mismo estilo que los de MongoDB, ODM y XML de la primera parte.
@@ -23,7 +29,8 @@ se usan entre ellos.
 
 ## Qué usar en cada examen
 
-Los comandos se lanzan desde la carpeta del proyecto. Cambia `H` por la ruta de `HERRAMIENTAS`.
+Los comandos de SPARQL se lanzan desde `codigo base` y los de `GestorEventos.py`, desde la práctica 5.
+Cambia `H` por la ruta de `HERRAMIENTAS`.
 
 | Examen | Ejercicio | Comando |
 |---|---|---|
@@ -57,5 +64,3 @@ python -m unittest discover -s tests
 ```
 
 Tardan unos 15 segundos. No usan internet. El grafo de `SPARQL/ejemplo` es inventado.
-
-Los enunciados y el código de los profesores no están en este repositorio.

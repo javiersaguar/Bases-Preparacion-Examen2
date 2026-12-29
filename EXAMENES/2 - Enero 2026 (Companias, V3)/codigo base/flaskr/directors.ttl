@@ -1,0 +1,260 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# ============================================
+# DIRECTORES
+# ============================================
+
+# Frank Darabont
+dbr:Frank_Darabont a dbo:Person ;
+    rdfs:label "Frank Darabont"@en ;
+    dbo:birthDate "1959-01-28"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Francis Ford Coppola
+dbr:Francis_Ford_Coppola a dbo:Person ;
+    rdfs:label "Francis Ford Coppola"@en ;
+    dbo:birthDate "1939-04-07"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Christopher Nolan
+dbr:Christopher_Nolan a dbo:Person ;
+    rdfs:label "Christopher Nolan"@en ;
+    dbo:birthDate "1970-07-30"^^xsd:date ;
+    dbo:nationality dbr:United_Kingdom .
+
+# David Fincher
+dbr:David_Fincher a dbo:Person ;
+    rdfs:label "David Fincher"@en ;
+    dbo:birthDate "1962-08-28"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Quentin Tarantino
+dbr:Quentin_Tarantino a dbo:Person ;
+    rdfs:label "Quentin Tarantino"@en ;
+    dbo:birthDate "1963-03-27"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Robert Zemeckis
+dbr:Robert_Zemeckis a dbo:Person ;
+    rdfs:label "Robert Zemeckis"@en ;
+    dbo:birthDate "1951-05-14"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Lana Wachowski
+dbr:Lana_Wachowski a dbo:Person ;
+    rdfs:label "Lana Wachowski"@en ;
+    dbo:birthDate "1965-06-21"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Lilly Wachowski
+dbr:Lilly_Wachowski a dbo:Person ;
+    rdfs:label "Lilly Wachowski"@en ;
+    dbo:birthDate "1967-12-29"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Ridley Scott
+dbr:Ridley_Scott a dbo:Person ;
+    rdfs:label "Ridley Scott"@en ;
+    dbo:birthDate "1937-11-30"^^xsd:date ;
+    dbo:nationality dbr:United_Kingdom .
+
+# Peter Jackson
+dbr:Peter_Jackson a dbo:Person ;
+    rdfs:label "Peter Jackson"@en ;
+    dbo:birthDate "1961-10-31"^^xsd:date ;
+    dbo:nationality dbr:New_Zealand .
+
+# Joss Whedon
+dbr:Joss_Whedon a dbo:Person ;
+    rdfs:label "Joss Whedon"@en ;
+    dbo:birthDate "1964-06-23"^^xsd:date .
+
+# Steven Spielberg
+dbr:Steven_Spielberg a dbo:Person ;
+    rdfs:label "Steven Spielberg"@en ;
+    dbo:birthDate "1946-12-18"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# Jonathan Demme
+dbr:Jonathan_Demme a dbo:Person ;
+    rdfs:label "Jonathan Demme"@en ;
+    dbo:birthDate "1944-02-22"^^xsd:date .
+
+# James Cameron
+dbr:James_Cameron a dbo:Person ;
+    rdfs:label "James Cameron"@en ;
+    dbo:birthDate "1954-08-16"^^xsd:date ;
+    dbo:nationality dbr:Canada .
+
+# Martin Scorsese
+dbr:Martin_Scorsese a dbo:Person ;
+    rdfs:label "Martin Scorsese"@en ;
+    dbo:birthDate "1942-11-17"^^xsd:date  .
+
+# Bong Joon Ho
+dbr:Bong_Joon_ho a dbo:Person ;
+    rdfs:label "Bong Joon Ho"@en ;
+    dbo:birthDate "1969-09-14"^^xsd:date ;
+    dbo:nationality dbr:South_Korea .
+
+# George Miller
+dbr:George_Miller_filmmaker a dbo:Person ;
+    rdfs:label "George Miller"@en ;
+    dbo:birthDate "1945-03-03"^^xsd:date ;
+    dbo:nationality dbr:Australia .
+
+# Damien Chazelle
+dbr:Damien_Chazelle a dbo:Person ;
+    rdfs:label "Damien Chazelle"@en ;
+    dbo:birthDate "1985-01-19"^^xsd:date ;
+    dbo:nationality dbr:United_States .
+
+# ============================================
+# PELÍCULAS
+# ============================================
+
+# The Shawshank Redemption
+dbr:The_Shawshank_Redemption a dbo:Film ;
+    rdfs:label "The Shawshank Redemption"@en ;
+    dbo:director dbr:Frank_Darabont .
+
+# The Godfather
+dbr:The_Godfather a dbo:Film ;
+    rdfs:label "The Godfather"@en ;
+    dbo:director dbr:Francis_Ford_Coppola .
+
+# The Dark Knight
+dbr:The_Dark_Knight a dbo:Film ;
+    rdfs:label "The Dark Knight"@en ;
+    dbo:director dbr:Christopher_Nolan .
+
+# Inception
+dbr:Inception a dbo:Film ;
+    rdfs:label "Inception"@en ;
+    dbo:director dbr:Christopher_Nolan .
+
+# Interstellar
+dbr:Interstellar a dbo:Film ;
+    rdfs:label "Interstellar"@en ;
+    dbo:director dbr:Christopher_Nolan .
+
+# Fight Club
+dbr:Fight_Club a dbo:Film ;
+    rdfs:label "Fight Club"@en ;
+    dbo:director dbr:David_Fincher .
+
+# Pulp Fiction
+dbr:Pulp_Fiction a dbo:Film ;
+    rdfs:label "Pulp Fiction"@en ;
+    dbo:director dbr:Quentin_Tarantino .
+
+# Forrest Gump
+dbr:Forrest_Gump a dbo:Film ;
+    rdfs:label "Forrest Gump"@en ;
+    dbo:director dbr:Robert_Zemeckis .
+
+# The Matrix
+dbr:The_Matrix a dbo:Film ;
+    rdfs:label "The Matrix"@en ;
+    dbo:director dbr:Lana_Wachowski , dbr:Lilly_Wachowski .
+
+# Gladiator
+dbr:Gladiator a dbo:Film ;
+    rdfs:label "Gladiator"@en ;
+    dbo:director dbr:Ridley_Scott .
+
+# The Lord of the Rings: The Fellowship of the Ring
+dbr:The_Lord_of_the_Rings_The_Fellowship_of_the_Ring a dbo:Film ;
+    rdfs:label "The Lord of the Rings: The Fellowship of the Ring"@en ;
+    dbo:director dbr:Peter_Jackson .
+
+# The Avengers
+dbr:The_Avengers a dbo:Film ;
+    rdfs:label "The Avengers"@en ;
+    dbo:director dbr:Joss_Whedon .
+
+# Schindler's List
+dbr:Schindlers_List a dbo:Film ;
+    rdfs:label "Schindler's List"@en ;
+    dbo:director dbr:Steven_Spielberg .
+
+# The Silence of the Lambs
+dbr:The_Silence_of_the_Lambs a dbo:Film ;
+    rdfs:label "The Silence of the Lambs"@en ;
+    dbo:director dbr:Jonathan_Demme .
+
+# Saving Private Ryan
+dbr:Saving_Private_Ryan a dbo:Film ;
+    rdfs:label "Saving Private Ryan"@en ;
+    dbo:director dbr:Steven_Spielberg .
+
+# Jurassic Park
+dbr:Jurassic_Park a dbo:Film ;
+    rdfs:label "Jurassic Park"@en ;
+    dbo:director dbr:Steven_Spielberg .
+
+# The Green Mile
+dbr:The_Green_Mile a dbo:Film ;
+    rdfs:label "The Green Mile"@en ;
+    dbo:director dbr:Frank_Darabont .
+
+# Avatar
+dbr:Avatar a dbo:Film ;
+    rdfs:label "Avatar"@en ;
+    dbo:director dbr:James_Cameron .
+
+# Titanic
+dbr:Titanic a dbo:Film ;
+    rdfs:label "Titanic"@en ;
+    dbo:director dbr:James_Cameron .
+
+# The Wolf of Wall Street
+dbr:The_Wolf_of_Wall_Street a dbo:Film ;
+    rdfs:label "The Wolf of Wall Street"@en ;
+    dbo:director dbr:Martin_Scorsese .
+
+# Parasite
+dbr:Parasite a dbo:Film ;
+    rdfs:label "Parasite"@en ;
+    dbo:director dbr:Bong_Joon_ho .
+
+# Mad Max: Fury Road
+dbr:Mad_Max_Fury_Road a dbo:Film ;
+    rdfs:label "Mad Max: Fury Road"@en ;
+    dbo:director dbr:George_Miller_filmmaker .
+
+# La La Land
+dbr:La_La_Land a dbo:Film ;
+    rdfs:label "La La Land"@en ;
+    dbo:director dbr:Damien_Chazelle .
+
+# Whiplash
+dbr:Whiplash_2014_film a dbo:Film ;
+    rdfs:label "Whiplash"@en ;
+    dbo:director dbr:Damien_Chazelle .
+
+# ============================================
+# PAÍSES
+# ============================================
+
+dbr:United_States a dbo:Country ;
+    rdfs:label "United States"@en .
+
+dbr:United_Kingdom a dbo:Country ;
+    rdfs:label "United Kingdom"@en .
+
+dbr:Canada a dbo:Country ;
+    rdfs:label "Canada"@en .
+
+dbr:New_Zealand a dbo:Country ;
+    rdfs:label "New Zealand"@en .
+
+dbr:South_Korea a dbo:Country ;
+    rdfs:label "South Korea"@en .
+
+dbr:Australia a dbo:Country ;
+    rdfs:label "Australia"@en .

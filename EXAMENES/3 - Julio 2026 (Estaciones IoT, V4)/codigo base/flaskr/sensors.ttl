@@ -1,0 +1,88 @@
+@prefix iot: <http://example.org/iot#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ============================================
+# SENSORES
+# ============================================
+
+iot:sensor_001 a iot:Sensor ;
+    rdfs:label "Temperature Sensor Retiro"@en ;
+    iot:hasType "Temperature" ;
+    iot:locatedIn iot:building_retiro .
+
+iot:sensor_002 a iot:Sensor ;
+    rdfs:label "Air Quality Sensor Retiro"@en ;
+    iot:hasType "AirQuality" ;
+    iot:locatedIn iot:building_retiro .
+
+iot:sensor_003 a iot:Sensor ;
+    rdfs:label "Humidity Sensor Retiro"@en ;
+    iot:hasType "Humidity" ;
+    iot:locatedIn iot:building_retiro .
+
+iot:sensor_004 a iot:Sensor ;
+    rdfs:label "Temperature Sensor Gran Via"@en ;
+    iot:hasType "Temperature" ;
+    iot:locatedIn iot:building_granvia .
+
+iot:sensor_005 a iot:Sensor ;
+    rdfs:label "Noise Sensor Gran Via"@en ;
+    iot:hasType "Noise" ;
+    iot:locatedIn iot:building_granvia .
+
+iot:sensor_006 a iot:Sensor ;
+    rdfs:label "Air Quality Sensor Sol"@en ;
+    iot:hasType "AirQuality" ;
+    iot:locatedIn iot:building_sol .
+
+iot:sensor_007 a iot:Sensor ;
+    rdfs:label "Temperature Sensor Sol"@en ;
+    iot:hasType "Temperature" ;
+    iot:locatedIn iot:building_sol .
+
+iot:sensor_008 a iot:Sensor ;
+    rdfs:label "Humidity Sensor Atocha"@en ;
+    iot:hasType "Humidity" ;
+    iot:locatedIn iot:building_atocha .
+
+iot:sensor_009 a iot:Sensor ;
+    rdfs:label "Temperature Sensor Atocha"@en ;
+    iot:hasType "Temperature" ;
+    iot:locatedIn iot:building_atocha .
+
+iot:sensor_010 a iot:Sensor ;
+    rdfs:label "Air Quality Sensor Atocha"@en ;
+    iot:hasType "AirQuality" ;
+    iot:locatedIn iot:building_atocha .
+
+# ============================================
+# EDIFICIOS
+# ============================================
+
+iot:building_retiro a iot:Building ;
+    rdfs:label "Retiro Park Station" ;
+    iot:hasZone iot:zone_norte .
+
+iot:building_granvia a iot:Building ;
+    rdfs:label "Gran Via Boulevard" .
+
+iot:building_sol a iot:Building ;
+    rdfs:label "Puerta del Sol Hub" ;
+    iot:hasZone iot:zone_centro .
+
+iot:building_atocha a iot:Building ;
+    rdfs:label "Atocha Station" ;
+    iot:hasZone iot:zone_sur .
+
+# ============================================
+# ZONAS URBANAS
+# ============================================
+
+iot:zone_norte a iot:Zone ;
+    rdfs:label "Zona Norte" .
+
+iot:zone_centro a iot:Zone ;
+    rdfs:label "Zona Centro" .
+
+iot:zone_sur a iot:Zone ;
+    rdfs:label "Zona Sur" .

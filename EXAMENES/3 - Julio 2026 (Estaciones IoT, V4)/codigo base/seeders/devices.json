@@ -1,0 +1,73 @@
+[
+  {
+    "device_id": "ST-990-X",
+    "location_name": "Retiro Park Station",
+    "status": "active",
+    "hardware": {
+      "firmware_version": "v2.4.1",
+      "sensors": ["temperature", "humidity", "CO2"]
+    },
+    "coordinates": [40.4153, -3.6844],
+    "maintenance_logs": [
+      { "technician": "Ana Gómez", "date": "2026-03-15", "action": "Sensor calibration", "cost": 120.50 }
+    ],
+    "metrics_summary": { "total_readings": 15420, "alerts_triggered": 3 }
+  },
+  {
+    "device_id": "ST-880-Y",
+    "location_name": "Plaza Mayor Station",
+    "status": "active",
+    "hardware": {
+      "firmware_version": "v2.5.0",
+      "sensors": ["temperature", "CO2", "PM2.5"]
+    },
+    "coordinates": [40.4138, -3.7038],
+    "maintenance_logs": [
+      { "technician": "Carlos Ruiz", "date": "2026-04-10", "action": "Enclosure replacement", "cost": 350.00 },
+      { "technician": "Elena Sanz", "date": "2026-05-12", "action": "Firmware update", "cost": 45.00 }
+    ],
+    "metrics_summary": { "total_readings": 28900, "alerts_triggered": 12 }
+  },
+  {
+    "device_id": "ST-770-Z",
+    "location_name": "Gran Via Boulevard",
+    "status": "inactive",
+    "hardware": {
+      "firmware_version": "v1.9.8",
+      "sensors": ["noise", "humidity"]
+    },
+    "coordinates": [40.4203, -3.7058],
+    "maintenance_logs": [
+      { "technician": "Ana Gómez", "date": "2026-01-20", "action": "Battery replacement", "cost": 85.00 }
+    ],
+    "metrics_summary": { "total_readings": 5010, "alerts_triggered": 1 }
+  },
+  {
+    "device_id": "ST-660-W",
+    "location_name": "Temple of Debod Station",
+    "status": "active",
+    "hardware": {
+      "firmware_version": "v2.4.1",
+      "sensors": ["temperature", "UV", "humidity"]
+    },
+    "coordinates": [40.4241, -3.7177],
+    "maintenance_logs": [
+      { "technician": "Carlos Ruiz", "date": "2026-02-14", "action": "Sensor calibration", "cost": 150.00 }
+    ],
+    "metrics_summary": { "total_readings": 12050, "alerts_triggered": 0 }
+  },
+  {
+    "device_id": "ST-550-V",
+    "location_name": "Atocha Station Hub",
+    "status": "inactive",
+    "hardware": {
+      "firmware_version": "v3.0.1",
+      "sensors": ["CO2", "NO2", "PM2.5"]
+    },
+    "coordinates": [40.4069, -3.6921],
+    "maintenance_logs": [
+      { "technician": "Elena Sanz", "date": "2026-05-18", "action": "Full hardware overhaul", "cost": 420.00 }
+    ],
+    "metrics_summary": { "total_readings": 45100, "alerts_triggered": 25 }
+  }
+]

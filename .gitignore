@@ -5,3 +5,6 @@ __pycache__/
 # Lo que escriben los asistentes
 consultas_generadas.rq
 GestorEventos_examen.py
+.DS_Store
+.pytest_cache/
+venv/
