@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Lo que escriben los asistentes
+consultas_generadas.rq
+GestorEventos_examen.py

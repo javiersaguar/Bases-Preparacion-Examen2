@@ -1,0 +1,16 @@
+# Grafo inventado para practicar y para las pruebas. No es de ningún examen.
+@prefix bib: <http://example.org/biblioteca#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bib:es a bib:Pais ; rdfs:label "España"@es , "Spain"@en .
+bib:co a bib:Pais ; rdfs:label "Colombia"@es , "Colombia"@en .
+
+bib:rosalia a bib:Autor ; rdfs:label "Rosalía Vega"@es ; bib:nacimiento "1951-03-02"^^xsd:date ; bib:pais bib:es .
+bib:marcos a bib:Autor ; rdfs:label "Marcos Gil"@es ; bib:nacimiento "1980-11-20"^^xsd:date ; bib:pais bib:co .
+bib:lia a bib:Autor ; rdfs:label "Lía Soto"@es ; bib:nacimiento "1980-01-05"^^xsd:date .
+
+bib:l1 a bib:Libro ; rdfs:label "La marea"@es , "The Tide"@en ; bib:genero "novela" ; bib:paginas 310 ; bib:autor bib:rosalia .
+bib:l2 a bib:Libro ; rdfs:label "Norte"@es ; bib:genero "novela" ; bib:paginas 120 ; bib:autor bib:lia .
+bib:l3 a bib:Libro ; rdfs:label "Versos de sal"@es ; bib:genero "poesía" ; bib:paginas 90 ; bib:autor bib:marcos , bib:lia .
+bib:l4 a bib:Libro ; rdfs:label "Atlas mínimo"@es ; bib:genero "ensayo" ; bib:paginas 205 .
