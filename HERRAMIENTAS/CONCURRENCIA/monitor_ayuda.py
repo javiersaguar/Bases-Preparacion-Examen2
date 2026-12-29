@@ -80,6 +80,7 @@ class Estilo(object):
         self.clase = "GestorEventos"
         self.args = {"notificarEvento": ["evento", "id"], "esperarEventos": ["id"], "finComprobar": ["id"]}
         self.umbral = 3
+        self.fin = None             # (método, atributo) si la práctica ya tiene fin de sistema
         self.avisos = []
 
     @property
@@ -142,6 +143,11 @@ def lee_estilo(ruta):
             setattr(e, clave, hallados[clave])
         else:
             e.avisos.append("No encuentro el atributo de «%s»: lo llamo self.%s" % (clave, getattr(e, clave)))
+    for nombre, metodo in metodos.items():
+        if re.match(r"(fin|finaliz|termin|acab)\w*sist", nombre, re.I):
+            for n in ast.walk(metodo):
+                if isinstance(n, ast.Assign) and propio(n.targets[0]) and ast.unparse(n.value) == "True":
+                    e.fin = (nombre, propio(n.targets[0]))
     m = re.search(r"\b((?:\w+\.)*\w+)\.SEVERO\b", texto)
     if m:
         e.evento = m.group(1)
@@ -203,6 +209,9 @@ def genera(o, e=None):
     fin_c = (e.args["finComprobar"] + ["None"])[0]
     sev, lev = "%s.SEVERO" % e.evento, "%s.LEVE" % e.evento
     N = "   # NUEVO"
+    fin = o.fin or e.fin                    # si la práctica ya lo tiene, se conserva
+    metodo_fin, attr_fin = e.fin or ("finalizarSistema", pre + "finSistema")
+    NF = "" if e.fin else N
     L = list(e.importa) + ["", "", "class %s():" % e.clase, ""]
 
     contadores, usados = [], set()
@@ -240,10 +249,12 @@ def genera(o, e=None):
         nuevos.append((pre + "ultimoProcesador", "None", "última hebra que empezó a procesar"))
     if o.historial:
         nuevos.append((pre + "historial", "[]", "(quién, tipo) en orden de llegada"))
-    if o.fin:
-        nuevos.append((pre + "finSistema", "False", "ya no van a llegar más eventos"))
+    if fin and not e.fin:
+        nuevos.append((attr_fin, "False", "ya no van a llegar más eventos"))
+    if e.fin:
+        L.append("        self.%s = False" % attr_fin)
     L += ["        self.%s = %s%s: %s" % (a, v, N, texto) for a, v, texto in nuevos]
-    estado += [(a, v) for a, v, _ in nuevos if a not in (pSev, pLev, pre + "finSistema")]
+    estado += [(a, v) for a, v, _ in nuevos if a not in (pSev, pLev, attr_fin)]
 
     # --- notificarEvento ---
     L += ["", "    def notificarEvento(self, %s):" % ", ".join(e.args["notificarEvento"]),
@@ -297,10 +308,11 @@ def genera(o, e=None):
     listo = "self.%s or self.%s >= %d" % (e.severo, e.leves, umbral)
     L += ["", "    def esperarEventos(self, %s):" % ", ".join(e.args["esperarEventos"]),
           "        with self.%s:" % e.mutex]
-    if o.fin:
-        L += ["            while not (%s or self.%sfinSistema):%s" % (listo, pre, N),
+    if fin:
+        L += ["            while not (%s or self.%s):%s" % (listo, attr_fin, NF),
               "                self.%s.wait()" % e.cond,
-              "            if not (%s):%s: despertó porque se acaba el sistema" % (listo, N),
+              "            if not (%s):%s" % (listo, "      # despertó porque se acaba el sistema" if e.fin
+                                             else N + ": despertó porque se acaba el sistema"),
               "                return False", ""]
     else:
         L += ["            while not (%s):" % listo, "                self.%s.wait()" % e.cond, ""]
@@ -312,8 +324,8 @@ def genera(o, e=None):
         L.append("            self.%s = 0%s" % (regSev, N))
     if o.ultimo:
         L.append("            self.%sultimoProcesador = %s%s" % (pre, esp, N))
-    if o.fin:
-        L.append("            return True%s" % N)
+    if fin:
+        L.append("            return True%s" % NF)
 
     # --- finComprobar ---
     L += ["", "    def finComprobar(self, %s):" % ", ".join(e.args["finComprobar"]),
@@ -323,8 +335,8 @@ def genera(o, e=None):
           "            self.%s.notify_all()" % e.cond]
 
     # --- métodos nuevos ---
-    def metodo(nombre, lineas, args=""):
-        return ["", "    def %s(self%s):%s" % (nombre, args, N), "        with self.%s:" % e.mutex] + [
+    def metodo(nombre, lineas, marca=N):
+        return ["", "    def %s(self):%s" % (nombre, marca), "        with self.%s:" % e.mutex] + [
             "            " + l for l in lineas]
     for tipo, nombre, reinicia, attr in contadores:
         if reinicia:
@@ -348,8 +360,8 @@ def genera(o, e=None):
     if o.reiniciar:
         # Los pendientes no se tocan: esas hebras siguen dentro y descontarán al despertar
         L += metodo("reiniciarTodo", ["self.%s = %s" % x for x in estado])
-    if o.fin:
-        L += metodo("finalizarSistema", ["self.%sfinSistema = True" % pre, "self.%s.notify_all()" % e.cond])
+    if fin:
+        L += metodo(metodo_fin, ["self.%s = True" % attr_fin, "self.%s.notify_all()" % e.cond], NF)
     return "\n".join(L) + "\n"
 
 
@@ -365,7 +377,7 @@ def otros_ficheros(o, e=None):
             lineas += ["elif nEvento <= %d:      # NUEVO" % i, "    unEvento = Eventos.Evento.%s" % t]
         cambios.append(("NotificarEventos.py, dentro de run()",
                         "\n".join(lineas + ["else:", "    unEvento = Eventos.Evento.LEVE"])))
-    if o.fin:
+    if o.fin and not e.fin:
         cambios.append(("ProcesarEventos.py, en run(): en lugar del for", """\
 while self.__monitor.esperarEventos(self.__name):      # NUEVO: False cuando acaba el sistema
     print(f"*** {self.__name} analizando sistema...")
@@ -378,7 +390,7 @@ for t in procesar:
     return cambios
 
 
-def notas(o):
+def notas(o, e=None):
     """Lo que conviene escribir en la memoria o tener claro si preguntan."""
     n = []
     if o.pendientes and not o.acumulados:
@@ -391,7 +403,7 @@ def notas(o):
         n.append("Leer y reiniciar va en el mismo «with»: por separado se perderían los que lleguen en medio.")
     if any(c[0] not in ("SEVERO", "LEVE") for c in o.contadores) and not o.peso:
         n.append("El tipo nuevo solo se cuenta: no despierta al procesador ni suma como leve.")
-    if not o.fin:
+    if not o.fin and not (e and e.fin):
         n.append("Si tu programa no termina nunca (el procesador se queda esperando), añade --fin.")
     return n
 
@@ -553,7 +565,7 @@ def entrega(o, e, salida, forzar=False):
         titulo("CAMBIA TAMBIÉN: " + fichero)
         print("\n".join("   " + l for l in texto.split("\n")))
     titulo("TEN EN CUENTA")
-    for n in notas(o):
+    for n in notas(o, e):
         print("   - " + n)
     correcto("Guardado en %s" % salida)
     print("   Compruébalo:  python %s %s" % (os.path.join(AQUI, "comprobar_monitor.py"), salida))

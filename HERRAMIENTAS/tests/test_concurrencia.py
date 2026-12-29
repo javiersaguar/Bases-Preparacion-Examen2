@@ -72,6 +72,19 @@ class Generador(ConCarpeta):
         for p in (c.p_umbral, c.p_pendientes, c.p_prioridad):
             self.assertEqual(c.ejecuta(p, ruta)[0], "BIEN", c.ejecuta(p, ruta))
 
+    def test_conserva_el_fin_de_sistema_de_la_practica(self):
+        base = m.genera(m.Opciones(fin=True)).replace("finalizarSistema", "terminarSistema").replace(
+            "_finSistema", "_acabado").replace("# NUEVO", "#")
+        e = m.lee_estilo(self.fichero(base, "GestorEventos.py"))
+        self.assertEqual(e.fin, ("terminarSistema", "_acabado"))
+        self.assertNotIn("# NUEVO", m.genera(m.Opciones(), e), "lo que ya estaba no es nuevo")
+        nuevo = m.genera(JULIO, e)
+        self.assertEqual(c.revisa(nuevo), [])
+        self.assertEqual(m.otros_ficheros(JULIO, e), [])
+        ruta = self.fichero(nuevo)
+        for p in (c.p_fin, c.p_prioridad, c.p_carga):
+            self.assertEqual(c.ejecuta(p, ruta)[0], "BIEN", c.ejecuta(p, ruta))
+
     def test_no_pisa_ficheros(self):
         ruta = self.fichero("mío")
         with self.assertRaises(m.ErrorMonitor), contextlib.redirect_stdout(io.StringIO()):

@@ -24,7 +24,7 @@ Los cambios van marcados con `# NUEVO`, y al final dice qué hay que cambiar en 
 | `--umbral 5` | Leves necesarios para procesar. |
 | `--maximo`, `--ultimo`, `--historial`, `--reiniciar` | Máximo de leves, última hebra que procesó, lista de eventos y reinicio total. |
 
-Se pueden combinar. Sin opciones se abre el menú, que además tiene la receta para hacer cualquier monitor y
+Si tu práctica ya tiene fin de sistema, se conserva sin tener que pedirlo. Se pueden combinar. Sin opciones se abre el menú, que además tiene la receta para hacer cualquier monitor y
 una ayuda para las preguntas de «¿qué imprime este programa?».
 
 **Qué es «pendiente».** El enunciado de julio recuerda que `notificarEvento` se bloquea mientras se procesa,
